@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sst-kms-postgres
+    environment:
+      - POSTGRES_USER=kmsuser
+      - POSTGRES_PASSWORD=kmspassword
+      - POSTGRES_DB=kmsdb
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
